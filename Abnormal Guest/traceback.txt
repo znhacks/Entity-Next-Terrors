@@ -1,0 +1,27 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/story/chapter_01_mall.rpy", line 46, in script
+    "SYSTEM" "Jika Sanity mencapai 0%, Zen akan menjadi gila dan berakhir di rumah sakit (Stressed, Game Over)."
+ValueError: unsupported format character ',' (0x2c) at index 23
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "game/story/chapter_01_mall.rpy", line 46, in script
+    "SYSTEM" "Jika Sanity mencapai 0%, Zen akan menjadi gila dan berakhir di rumah sakit (Stressed, Game Over)."
+  File "renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/sayexports.py", line 118, in say
+    what = what % tag_quoting_dict
+           ~~~~~^~~~~~~~~~~~~~~~~~
+ValueError: unsupported format character ',' (0x2c) at index 23
+
+Windows-11-10.0.26200-SP0 AMD64
+Ren'Py 8.5.3.26051504
+Abnormal Guest 1.0
+Tue Jul  7 09:12:42 2026

@@ -1,0 +1,36 @@
+# script.rpy — Entry point only. No story content here.
+# Story lives in story/chapter_01_mall.rpy
+# Characters defined in characters/characters.rpy
+# Flags/variables defined in systems/flags.rpy
+
+# ── Image Definitions ─────────────────────────────────────────────────
+# Backgrounds: scaled to fill 1920x1080 screen
+image bg mall = im.Scale("images/bg/bg_mall.png", 1920, 1080)
+image bg mall quiet = im.Scale("images/bg/bg_mall_quiet.png", 1920, 1080)
+image bg home = im.Scale("images/bg/bg_home.png", 1920, 1080)
+image bg rented exterior = im.Scale("images/bg/bg_rented_exterior.png", 1920, 1080)
+image bg rented interior = im.Scale("images/bg/bg_rented_interior.png", 1920, 1080)
+image bg backyard = im.Scale("images/bg/bg_backyard.png", 1920, 1080)
+image bg crime scene = im.Scale("images/bg/bg_crime_scene.png", 1920, 1080)
+
+
+# Mrs. sprite — semua pakai TAG 'mrs' + attribute
+# Ini kunci agar show mrs stares menggantikan show mrs stills secara otomatis
+# tanpa tumpang tindih / override
+image mrs stills = "images/mrs/mrs_stills.png"
+image mrs stares = "images/mrs/mrs_stares.png"
+image mrs talks  = "images/mrs/mrs_talks.png"
+
+# ── Reusable Transforms ───────────────────────────────────────────────
+transform at_left:
+    xalign 0.15 yalign 1.0
+
+transform at_center:
+    xalign 0.5 yalign 1.0
+
+transform at_right:
+    xalign 0.85 yalign 1.0
+
+# ── Game Entry Point ──────────────────────────────────────────────────
+label start:
+    jump chapter_01
