@@ -194,7 +194,7 @@ label filler_story:
 # ─────────────────────────────────────────────────────────────────────
 label middle_story_2:
     $ save_name = "Middle Story 2 — Mengunci Jendela"
-    scene bg rented interior with fade
+    scene bg rented interior night with fade
 
     "Malam tiba."
     "Lampu jalan di luar hampir tidak ada. Area-000 tenggelam dalam kegelapan yang terasa terlalu pekat."
@@ -210,21 +210,53 @@ label middle_story_2:
     $ curtain_bedroom = False
     $ curtain_livingroom = False
 
-    call screen close_curtains_minigame
+label curtain_hub:
+    scene bg rented interior night with fade
+    
+    if curtain_kitchen and curtain_bedroom and curtain_livingroom:
+        ME "Oke, semua tirai udah ketutup. Sekarang aman."
+        jump peak_story
 
-    jump peak_story
+    menu:
+        "Ke Dapur (Tutup Tirai)" if not curtain_kitchen:
+            jump curtain_kitchen_scene
+        "Ke Kamar Tidur (Tutup Tirai)" if not curtain_bedroom:
+            jump curtain_bedroom_scene
+        "Tutup Tirai Ruang Tamu" if not curtain_livingroom:
+            if curtain_kitchen and curtain_bedroom:
+                ME "Oke, tinggal yang di ruang tamu."
+                jump peak_story
+            else:
+                ME "Mending gue tutup yang di belakang dulu deh, dapur sama kamar."
+                jump curtain_hub
+
+label curtain_kitchen_scene:
+    scene bg kitchen night with fade
+    ME "Dapur gelap banget. Merinding gue lama-lama di sini."
+    "Zen menarik tirai jendela dapur hingga tertutup rapat."
+    $ curtain_kitchen = True
+    ME "Sip. Balik ke ruang tamu."
+    jump curtain_hub
+
+label curtain_bedroom_scene:
+    scene bg bedroom night with fade
+    ME "Kamar juga udah gelap."
+    "Zen segera menutup tirai di kamar tidurnya."
+    $ curtain_bedroom = True
+    ME "Udah beres. Balik ke depan."
+    jump curtain_hub
 
 # ─────────────────────────────────────────────────────────────────────
 # PEAK STORY — Tamu Tak Diundang
 # ─────────────────────────────────────────────────────────────────────
 label peak_story:
     $ save_name = "Peak Story — Tamu Tak Diundang"
-    scene bg rented interior with fade
+    scene bg rented interior night with fade
 
     "Zen kembali ke ruang tamu — tinggal satu tirai lagi yang belum ditutup."
     "Ia melangkah ke jendela besar menghadap halaman depan dan hendak menarik tirainya —"
 
-    scene bg rented exterior with hpunch
+    scene bg rented exterior night with hpunch
 
     "— tapi matanya tidak langsung beralih ke tirai."
     "Matanya tertuju ke luar. Ke halaman depan."

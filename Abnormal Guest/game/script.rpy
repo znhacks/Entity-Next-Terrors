@@ -8,11 +8,17 @@
 image bg mall = im.Scale("images/bg/bg_mall.png", 1920, 1080)
 image bg mall quiet = im.Scale("images/bg/bg_mall_quiet.png", 1920, 1080)
 image bg home = im.Scale("images/bg/bg_home.png", 1920, 1080)
-image bg rented exterior = im.Scale("images/bg/bg_rented_exterior.png", 1920, 1080)
-image bg rented interior = im.Scale("images/bg/bg_rented_interior.png", 1920, 1080)
-image bg backyard = im.Scale("images/bg/bg_backyard.png", 1920, 1080)
-image bg crime scene = im.Scale("images/bg/bg_crime_scene.png", 1920, 1080)
+image bg rented exterior = "images/bg/bg_rented_exterior.png"
+image bg rented exterior night = "images/bg/bg_rented_exterior_night.png"
+image bg rented interior = "images/bg/bg_rented_interior.png"
+image bg rented interior night = "images/bg/bg_rented_interior_night.png"
+image bg backyard = "images/bg/bg_backyard.png"
+image bg crime scene = "images/bg/bg_crime_scene.png"
+image bg kitchen night = "images/bg/bg_kitchen_night.png"
+image bg bedroom night = "images/bg/bg_bedroom_night.png"
 
+# ── Sprites ──────────────────────────────────────────────────────────
+image sprite grass_patch = "images/sprites/grass_patch.png"
 
 # Mrs. sprite — semua pakai TAG 'mrs' + attribute
 # Ini kunci agar show mrs stares menggantikan show mrs stills secara otomatis
